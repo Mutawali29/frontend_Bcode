@@ -16,7 +16,7 @@ const AdminCoinsManagement = () => {
     const [successMessage, setSuccessMessage] = useState("");
 
     // API URL from your context
-    const API_URL = "http://82.25.109.147:8000/api";
+    const API_URL = "https://bcode-gen.store/api";
 
     // Check if current user is admin on component mount
     useEffect(() => {

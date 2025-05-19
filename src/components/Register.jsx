@@ -40,10 +40,10 @@ const Register = () => {
         
         setIsVerifying(true);
         try {
-            console.log("Sending verification request to:", "http://127.0.0.1:8000/api/send-verification");
+            console.log("Sending verification request to:", "https://bcode-gen.store/api/send-verification");
             console.log("With data:", { email, username });
             
-            const response = await fetch("http://127.0.0.1:8000/api/send-verification", {
+            const response = await fetch("https://bcode-gen.store/api/send-verification", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -81,7 +81,7 @@ const Register = () => {
         try {
             console.log("Sending registration request with code:", verificationCode);
             
-            const response = await fetch("http://127.0.0.1:8000/api/register", {
+            const response = await fetch("https://bcode-gen.store/api/register", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

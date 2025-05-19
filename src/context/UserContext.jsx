@@ -6,7 +6,7 @@ const UserContext = createContext();
 
 // API URL - adjust based on your setup
 // const API_URL = "http://127.0.0.1:8000/api";
-const API_URL = "http://82.25.109.147:8000/api";
+const API_URL = "https://bcode-gen.store/api";
 
 // Provider component
 export const UserProvider = ({ children }) => {

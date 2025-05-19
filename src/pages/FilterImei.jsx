@@ -14,7 +14,7 @@ const FilterImei = () => {
     };
 
     return (
-        <div className="p-6  min-h-screen">
+        <div className="ml-[-300px] sm:ml-0 mr-[-50px] sm:mr-0 p-6  min-h-screen">
             <div className="bg-white shadow-md rounded-lg p-6 w-full">
                 <h1 className="text-2xl font-bold text-gray-800 mb-4">FILTERING IMEI</h1>
                 <div className="mb-4">

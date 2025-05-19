@@ -11,6 +11,181 @@ import { HiBars3 } from "react-icons/hi2";
 import { IoRadioButtonOn } from "react-icons/io5";
 import { IoIosArrowBack } from "react-icons/io";
 
+import domtoimage from 'dom-to-image';
+
+const localization = {
+    English: {
+        language: "Language",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Choose Identifier",
+        generateAuto: "Generate Auto",
+        submit: "SUBMIT",
+        generateNewBarcode: "GENERATE NEW BARCODE",
+        coinsNotEnough: "COINS NOT ENOUGH",
+        downloadBarcode: "Download Barcode",
+        theme: "Theme",
+        dark: "Dark",
+        light: "Light",
+        deviceInfo: "Device Info",
+        cancel: "Cancel",
+        ok: "OK"
+    },
+    Indonesia: {
+        language: "Bahasa",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Pilih Identifier",
+        generateAuto: "Generate Otomatis",
+        submit: "KIRIM",
+        generateNewBarcode: "GENERATE BARCODE BARU",
+        coinsNotEnough: "KOIN TIDAK CUKUP",
+        downloadBarcode: "Unduh Barcode",
+        theme: "Tema",
+        dark: "Gelap",
+        light: "Terang",
+        deviceInfo: "Info Perangkat",
+        cancel: "Batal",
+        ok: "OK"
+    },
+    Thailand: {
+        language: "ภาษา",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "เลือกตัวระบุ",
+        generateAuto: "สร้างอัตโนมัติ",
+        submit: "ส่ง",
+        generateNewBarcode: "สร้างบาร์โค้ดใหม่",
+        coinsNotEnough: "เหรียญไม่เพียงพอ",
+        downloadBarcode: "ดาวน์โหลดบาร์โค้ด",
+        theme: "ธีม",
+        dark: "มืด",
+        light: "สว่าง",
+        deviceInfo: "ข้อมูลอุปกรณ์",
+        cancel: "ยกเลิก",
+        ok: "ตกลง"
+    },
+    Malaysia: {
+        language: "Bahasa",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Pilih Pengecam",
+        generateAuto: "Jana Automatik",
+        submit: "HANTAR",
+        generateNewBarcode: "JANA BARCODE BARU",
+        coinsNotEnough: "SYILING TAK MENCUKUPI",
+        downloadBarcode: "Muat Turun Barcode",
+        theme: "Tema",
+        dark: "Gelap",
+        light: "Cerah",
+        deviceInfo: "Maklumat Peranti",
+        cancel: "Batal",
+        ok: "OK"
+    },
+    Korea: {
+        language: "언어",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "식별자 선택",
+        generateAuto: "자동 생성",
+        submit: "제출",
+        generateNewBarcode: "새 바코드 생성",
+        coinsNotEnough: "코인 부족",
+        downloadBarcode: "바코드 다운로드",
+        theme: "테마",
+        dark: "어두운 모드",
+        light: "밝은 모드",
+        deviceInfo: "장치 정보",
+        cancel: "취소",
+        ok: "확인"
+    },
+    China: {
+        language: "语言",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "选择标识符",
+        generateAuto: "自动生成",
+        submit: "提交",
+        generateNewBarcode: "生成新条形码",
+        coinsNotEnough: "硬币不足",
+        downloadBarcode: "下载条形码",
+        theme: "主题",
+        dark: "深色",
+        light: "浅色",
+        deviceInfo: "设备信息",
+        cancel: "取消",
+        ok: "确定"
+    },
+    Vietnam: {
+        language: "Ngôn ngữ",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Chọn định danh",
+        generateAuto: "Tạo tự động",
+        submit: "GỬI",
+        generateNewBarcode: "TẠO MÃ VẠCH MỚI",
+        coinsNotEnough: "KHÔNG ĐỦ TIỀN XU",
+        downloadBarcode: "Tải xuống mã vạch",
+        theme: "Chủ đề",
+        dark: "Tối",
+        light: "Sáng",
+        deviceInfo: "Thông tin thiết bị",
+        cancel: "Hủy",
+        ok: "Đồng ý"
+    },
+    Spain: {
+        language: "Idioma",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Elegir identificador",
+        generateAuto: "Generar automáticamente",
+        submit: "ENVIAR",
+        generateNewBarcode: "GENERAR NUEVO CÓDIGO DE BARRAS",
+        coinsNotEnough: "MONEDAS INSUFICIENTES",
+        downloadBarcode: "Descargar código de barras",
+        theme: "Tema",
+        dark: "Oscuro",
+        light: "Claro",
+        deviceInfo: "Información del dispositivo",
+        cancel: "Cancelar",
+        ok: "Aceptar"
+    },
+    France: {
+        language: "Langue",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Choisir l'identifiant",
+        generateAuto: "Générer automatiquement",
+        submit: "ENVOYER",
+        generateNewBarcode: "GÉNÉRER UN NOUVEAU CODE-BARRES",
+        coinsNotEnough: "PIÈCES INSUFFISANTES",
+        downloadBarcode: "Télécharger le code-barres",
+        theme: "Thème",
+        dark: "Sombre",
+        light: "Clair",
+        deviceInfo: "Informations de l'appareil",
+        cancel: "Annuler",
+        ok: "OK"
+    },
+    Norway: {
+        language: "Språk",
+        imei: "IMEI",
+        imei2: "IMEI2",
+        chooseIdentifier: "Velg identifikator",
+        generateAuto: "Generer automatisk",
+        submit: "SEND",
+        generateNewBarcode: "GENERER NY STREKKODE",
+        coinsNotEnough: "IKKE NOK MYNTER",
+        downloadBarcode: "Last ned strekkode",
+        theme: "Tema",
+        dark: "Mørk",
+        light: "Lys",
+        deviceInfo: "Enhetsinformasjon",
+        cancel: "Avbryt",
+        ok: "OK"
+    }
+};
+
 const BarcodeGenerator = () => {
     const { coins, useCoin, fetchCoins } = useUser();
     const languages = ["English", "Indonesia", "Thailand", "Malaysia", "Korea", "China", "Vietnam", "Spain", "France", "Norway"];
@@ -25,6 +200,16 @@ const BarcodeGenerator = () => {
     const [displayTheme, setDisplayTheme] = useState("dark");
     const [error, setError] = useState("");
     const [currentTime, setCurrentTime] = useState(new Date());
+
+    const randomHour = Math.floor(Math.random() * 12) + 1;
+    const randomMinute = Math.floor(Math.random() * 60);
+    const staticTime = `${randomHour.toString().padStart(2, '0')}:${randomMinute.toString().padStart(2, '0')}`;
+
+    // Add a new state for storing the static time for each barcode
+    const [barcodeStaticTime, setBarcodeStaticTime] = useState("");
+
+// In the handleSubmit function, generate a new random time when creating a barcode
+
     
     // Store the current barcode data separately from form inputs
     const [barcodeData, setBarcodeData] = useState({
@@ -38,15 +223,15 @@ const BarcodeGenerator = () => {
     const barcodeContainerRef = useRef(null);
 
     // Update time every second
-    useEffect(() => {
-        const timer = setInterval(() => {
-            setCurrentTime(new Date());
-        }, 1000);
+    // useEffect(() => {
+    //     const timer = setInterval(() => {
+    //         setCurrentTime(new Date());
+    //     }, 1000);
         
-        return () => {
-            clearInterval(timer);
-        };
-    }, []);
+    //     return () => {
+    //         clearInterval(timer);
+    //     };
+    // }, []);
 
     // Clear the other identifier when one is selected
     useEffect(() => {
@@ -85,12 +270,65 @@ const BarcodeGenerator = () => {
     const downloadBarcode = () => {
         if (!barcodeContainerRef.current) return;
         
-        html2canvas(barcodeContainerRef.current).then((canvas) => {
-            const link = document.createElement("a");
-            link.href = canvas.toDataURL("image/png");
-            link.download = `barcode_${barcodeData.imei || "unknown"}_${displayTheme}.png`;
-            link.click();
-        });
+        // Save the original styles
+        const originalStyles = window.getComputedStyle(barcodeContainerRef.current);
+        const originalPosition = originalStyles.position;
+        const originalTransform = originalStyles.transform;
+        
+        // Step 1: Apply modifications for better capture
+        barcodeContainerRef.current.style.position = 'relative';
+        barcodeContainerRef.current.style.transform = 'none';
+        
+        // Step 2: Create a higher resolution scale factor (2x or 3x)
+        const scale = 3; // Increase to 3x resolution
+        
+        // Step 3: Configure high-quality options for dom-to-image
+        const options = {
+            quality: 1.0,
+            height: barcodeContainerRef.current.offsetHeight * scale,
+            width: barcodeContainerRef.current.offsetWidth * scale,
+            style: {
+                'transform': 'scale(' + scale + ')',
+                'transform-origin': 'top left'
+            }
+        };
+        
+        // Step 4: Use the enhanced options with dom-to-image
+        domtoimage.toPng(barcodeContainerRef.current, options)
+            .then(function (dataUrl) {
+                // Step 5: Restore original styles
+                barcodeContainerRef.current.style.position = originalPosition;
+                barcodeContainerRef.current.style.transform = originalTransform;
+                
+                // Step 6: Create the download link
+                const link = document.createElement('a');
+                link.download = `barcode_${barcodeData.imei || "unknown"}_${displayTheme}_HD.png`;
+                link.href = dataUrl;
+                link.click();
+            })
+            .catch(function (error) {
+                console.error('Error generating image:', error);
+                
+                // Step 7: Fallback to html2canvas with improved settings if dom-to-image fails
+                html2canvas(barcodeContainerRef.current, {
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: displayTheme === "dark" ? "#000000" : "#FFFFFF",
+                    scale: scale, // Use the same scale factor for html2canvas
+                    logging: false,
+                    removeContainer: false
+                }).then(canvas => {
+                    // Step 8: Create download link from canvas
+                    const link = document.createElement('a');
+                    link.download = `barcode_${barcodeData.imei || "unknown"}_${displayTheme}_HD.png`;
+                    link.href = canvas.toDataURL('image/png', 1.0); // Use maximum quality
+                    link.click();
+                });
+                
+                // Step 9: Restore original styles
+                barcodeContainerRef.current.style.position = originalPosition;
+                barcodeContainerRef.current.style.transform = originalTransform;
+            });
     };
 
     const handleSubmit = async () => {
@@ -107,7 +345,7 @@ const BarcodeGenerator = () => {
             alert("IMEI dan IMEI2 harus 15 digit!");
             return;
         }
-
+    
         // Check if either EID or SN is selected
         if (!selectedIdentifier) {
             alert("Silakan pilih salah satu antara EID atau SN!");
@@ -123,6 +361,12 @@ const BarcodeGenerator = () => {
         
         // Calculate MEID from IMEI
         const meidValue = deriveMEIDFromIMEI(imei);
+        
+        // Generate a new random time for this barcode
+        const newRandomHour = Math.floor(Math.random() * 12) + 1;
+        const newRandomMinute = Math.floor(Math.random() * 60);
+        const newStaticTime = `${newRandomHour.toString().padStart(2, '0')}:${newRandomMinute.toString().padStart(2, '0')}`;
+        setBarcodeStaticTime(newStaticTime);
         
         // Save the current form values to barcodeData
         setBarcodeData({
@@ -163,15 +407,15 @@ const BarcodeGenerator = () => {
                     <div className={`${isDarkMode ? 'bg-black' : 'bg-gray-100'} rounded-sm overflow-hidden border-6 p-6 ${isDarkMode ? 'border-black' : 'border-gray-300'} relative shadow-xl`}>
                         
                         {/* Device Info content */}
-                        <div className={`${isDarkMode ? 'bg-gray-600' : 'bg-gray-200'} mt-40 ${isDarkMode ? 'text-white' : 'text-black'} px-4 pb-4 pt-4 flex flex-col rounded-xl`}>
-                            <h1 className="text-2xl font-bold">IMEI(MEID) and S/N</h1>
+                        <div className={`${isDarkMode ? 'bg-zinc-800' : 'bg-gray-200'} mt-40 ${isDarkMode ? 'text-white' : 'text-black'} px-4 pb-4 pt-4 flex flex-col rounded-xl`}>
+                            <h1 className="text-xl font-bold">IMEI(MEID) and S/N</h1>
                             
                             <div className="mb-2 flex flex-col">
                                 <p className="text-md mb-1">IMEI1</p>
                                 <p className="text-md mb-0">{barcodeData.imei} / 01</p>
                                 <div className={`${isDarkMode ? 'bg-black' : 'bg-gray-300'} pt-0 pb-0 flex justify-center mb-0 w-full`}>
-                                    <div className="bg-white px-24 w-full">
-                                        <Barcode value={barcodeData.imei} format="CODE128" width={1.2} height={55} displayValue={false} />
+                                    <div className="bg-white px-14  w-full h-[65px] flex items-center overflow-hidden">
+                                        <Barcode value={barcodeData.imei} format="CODE128" width={1.8}  height={67} displayValue={false}  />
                                     </div>
                                 </div>
                             </div>
@@ -181,9 +425,9 @@ const BarcodeGenerator = () => {
                                     <p className="text-md mb-1">IMEI2</p>
                                     <p className="text-md mb-0">{barcodeData.imei2} / 01</p>
                                     <div className={`${isDarkMode ? 'bg-black' : 'bg-gray-300'} pt-0 pb-0 flex justify-center mb-4 w-full`}>
-                                        <div className="bg-white px-24 w-full">
+                                        <div className="bg-white px-[3.3rem] w-full h-[65px] flex items-center overflow-hidden">
                                             <div className="">
-                                                <Barcode value={barcodeData.imei2} format="CODE128" width={1.2} height={55} displayValue={false} />
+                                                <Barcode value={barcodeData.imei2} format="CODE128" width={1.8} height={67} displayValue={false} />
                                             </div>
                                         </div>
                                     </div>
@@ -195,8 +439,8 @@ const BarcodeGenerator = () => {
                                     <p className="text-md mb-1">SN</p>
                                     <p className="text-md mb-3">{barcodeData.sn}</p>
                                     <div className={`${isDarkMode ? 'bg-black' : 'bg-gray-300'} pt-0 pb-0 flex justify-center mb-4 w-full`}>
-                                        <div className="bg-white px-20 w-full">
-                                            <Barcode value={barcodeData.sn} format="CODE128" width={1.2} height={55} displayValue={false} />
+                                        <div className="bg-white px-14 w-full h-[65px] flex items-center overflow-hidden">
+                                            <Barcode value={barcodeData.sn} format="CODE128" width={1.8} height={87} displayValue={false} />
                                         </div>
                                     </div>
                                 </div>
@@ -218,57 +462,76 @@ const BarcodeGenerator = () => {
             );
         }
         
-        // Original iOS-style frame (for EID option)
+        // Original iOS-style frame (for EID option) (SINGLE)
         return (
             <div className="max-w-md mx-auto">
                 {/* iOS phone frame */}
                 <div className={`${isDarkMode ? 'bg-black' : 'bg-white'} rounded-none overflow-hidden border-6 ${isDarkMode ? 'border-black' : 'border-gray-200'} relative shadow-xl`}>
                     {/* Status bar */}
-                    <div className={`${isDarkMode ? 'bg-black text-white' : 'bg-white text-black'} py-1 px-4 flex justify-between items-center text-xs`}>
-                        <div className="text-lg">{formatTime(currentTime)}</div>
+                    <div className={`${isDarkMode ? 'bg-black text-white' : 'bg-zinc-50 text-black'} py-1 px-4 flex justify-between items-center text-xs`}>
+                        <div className="text-base font-semibold">{barcodeStaticTime}</div>
                         <div className="flex items-center space-x-1">
                             <span className="mt-1 text-lg text-gray-500">•••• </span>
                             <IoIosWifi className="text-xl"/>
                             <IoIosBatteryFull className="text-3xl"/>
                         </div>
                     </div>
+
+                    <div className={`${isDarkMode ? 'bg-black' : 'bg-zinc-50'}`}>
+                        <div className={`${isDarkMode ? 'bg-neutral-900' : 'bg-stone-300'} text-white text-center flex justify-center items-center ml-5 h-2 rounded-t-xl w-[90%]`}>
+                            <p className="hidden">HELLO</p>
+                        </div>
+                    </div>
+
                     
                     {/* Cancel button */}
-                    <div className={`${isDarkMode ? 'bg-black text-blue-500' : 'bg-white text-blue-600'} p-4 text-left text-lg`}>
-                        Cancel
+                    {/* <div className={`${isDarkMode ? 'bg-black' : 'bg-zinc-50'}`}>
+                        <div className={`${isDarkMode ? 'bg-zinc-900 text-blue-500 border-zinc-800' : 'bg-white text-blue-600 border-white'} p-4 rounded-t-2xl text-left text-base shadow-sm  border-t-[0.05px] shadow-md`}>
+                            {localization[language].cancel}
+                        </div>
+                    </div> */}
+
+                    {/* Cancel button multiple */}
+                    <div className={`${isDarkMode ? 'bg-black' : 'bg-zinc-50'}`}>
+                        <div className={`${isDarkMode ? 'bg-zinc-900 text-blue-500 border-zinc-800' : 'bg-white text-blue-600 border-white'} p-4 rounded-t-2xl text-left text-base shadow-sm border-t-[0.05px] shadow-md`}>
+                            {localization[language].cancel}
+                        </div>
                     </div>
                     
                     {/* Device Info content */}
-                    <div className={`${isDarkMode ? 'bg-black text-white' : 'bg-white text-black'} px-4 pb-12 pt-4 flex flex-col items-center`}>
-                        <h1 className="text-4xl font-bold mb-12 text-center">Device Info</h1>
+                    <div className={`${isDarkMode ? 'bg-zinc-900 text-white' : 'bg-white text-black'} mt-[-2px] px-4 pb-12 pt-4 flex flex-col items-center`}>
+                        <h1 className="text-3xl font-bold mb-12 text-center">{localization[language].deviceInfo}</h1>
                         
                         {barcodeData.eid && (
                             <div className="mb-8 flex flex-col items-center">
-                                <p className="text-lg mb-3">EID {barcodeData.eid}</p>
-                                <Barcode value={barcodeData.eid} format="CODE128" width={1.2} height={55} displayValue={false} />
+                                <div className="flex text-center space-x-1 px-2">
+                                    <p className="text-base mb-3">EID</p>
+                                    <p className="text-base mb-3">{barcodeData.eid}</p>
+                                </div>
+                                <Barcode className="mt-4" value={barcodeData.eid} format="CODE128" width={1.2} height={40} displayValue={false} />
                             </div>
                         )}
                         
                         <div className="mb-8 flex flex-col items-center">
-                            <p className="text-lg mb-3">IMEI {barcodeData.imei}</p>
-                            <Barcode value={barcodeData.imei} format="CODE128" width={1.2} height={55} displayValue={false} />
+                            <p className="text-base mb-3">IMEI1 {barcodeData.imei}</p>
+                            <Barcode className="mt-3" value={barcodeData.imei} format="CODE128" width={1.2} height={40} displayValue={false} />
                         </div>
                         
                         {barcodeData.imei2 && (
                             <div className="mb-8 flex flex-col items-center">
-                                <p className="text-lg mb-3">IMEI2 {barcodeData.imei2}</p>
-                                <Barcode value={barcodeData.imei2} format="CODE128" width={1.2} height={55} displayValue={false} />
+                                <p className="text-base mb-3">IMEI2 {barcodeData.imei2}</p>
+                                <Barcode className="mt-3" value={barcodeData.imei2} format="CODE128" width={1.2} height={40} displayValue={false} />
                             </div>
                         )}
                         
                         <div className="mb-8 flex flex-col items-center">
-                            <p className="text-lg mb-3">MEID {barcodeData.meid}</p>
-                            <Barcode value={barcodeData.meid} format="CODE128" width={1.2} height={55} displayValue={false} />
+                            <p className="text-base mb-3">MEID {barcodeData.meid}</p>
+                            <Barcode className="mt-3" value={barcodeData.meid} format="CODE128" width={1.2} height={40} displayValue={false} />
                         </div>
                         
                         {barcodeData.sn && (
                             <div className="mb-8 flex flex-col items-center">
-                                <p className="text-lg mb-3">SN {barcodeData.sn}</p>
+                                <p className="text-base mb-3">SN {barcodeData.sn}</p>
                                 <div className={`${isDarkMode ? 'bg-white' : 'bg-gray-200'} p-2 flex justify-center mb-6`}>
                                     <Barcode value={barcodeData.sn} format="CODE128" width={1.2} height={50} displayValue={false} />
                                 </div>
@@ -276,7 +539,7 @@ const BarcodeGenerator = () => {
                         )}
                         
                         {/* Home indicator */}
-                        <div className="flex justify-center">
+                        <div className="flex justify-center mt-12">
                             <div className={`w-32 h-1 ${isDarkMode ? 'bg-gray-400' : 'bg-gray-300'} rounded-full mt-4`}></div>
                         </div>
                     </div>
@@ -287,8 +550,8 @@ const BarcodeGenerator = () => {
 
     return (
         <div className="p-6">
-            <h1 className="text-xl font-bold">COIN : {coins}</h1>
-            <div className="bg-white p-6 rounded shadow-md">
+            <h1 className="text-xl mt-[-30px] sm:mt-0 ml-[-290px] sm:ml-0 font-bold">COIN : {coins}</h1>
+            <div className="bg-white mb-64 ml-[-300px] sm:ml-0 mr-[-50px] sm:mr-0 p-6 rounded shadow-md">
                 <h2 className="text-xl font-semibold">Generate Barcode</h2>
                 
                 {/* Display error message if any */}
@@ -332,22 +595,22 @@ const BarcodeGenerator = () => {
                     <>
                         {!generatedBarcode ? (
                             <form className="text-xl">
-                                <label className="block">Language <span className="text-red-600">*</span></label>
+                                <label className="block">{localization[language].language} <span className="text-red-600">*</span></label>
                                 <select value={language} onChange={(e) => setLanguage(e.target.value)} className="w-full border rounded p-2">
                                     {languages.map((lang) => (
                                         <option key={lang} value={lang}>{lang}</option>
                                     ))}
                                 </select>
                                 
-                                <label className="block mt-4">IMEI <span className="text-red-600">*</span></label>
+                                <label className="block mt-4">{localization[language].imei} <span className="text-red-600">*</span></label>
                                 <input type="text" value={imei} onChange={(e) => setImei(e.target.value)} className="w-full border rounded p-2" />
                                 
-                                <label className="block mt-4">IMEI2</label>
+                                <label className="block mt-4">{localization[language].imei2}</label>
                                 <input type="text" value={imei2} onChange={(e) => setImei2(e.target.value)} className="w-full border rounded p-2" />
                                 
                                 {/* Identifier selection */}
                                 <div className="mt-4">
-                                    <label className="block font-semibold">Pilih Identifier <span className="text-red-600">*</span></label>
+                                    <label className="block font-semibold">{localization[language].chooseIdentifier} <span className="text-red-600">*</span></label>
                                     <div className="flex space-x-4 mb-4">
                                         <label className="inline-flex items-center">
                                             <input
@@ -377,7 +640,7 @@ const BarcodeGenerator = () => {
                                         <label className="block mt-4">EID <span className="text-red-600">*</span></label>
                                         <div className="flex">
                                             <input type="text" value={eid} onChange={(e) => setEid(e.target.value)} className="w-full border rounded p-2" />
-                                            <button type="button" className="ml-2 px-4 py-2 bg-blue-500 text-white rounded" onClick={generateEID}>Generate Otomatis</button>
+                                            <button type="button" className="ml-2 px-4 py-2 bg-blue-500 text-white rounded" onClick={generateEID}>{localization[language].generateAuto}</button>
                                         </div>
                                     </>
                                 )}
@@ -386,7 +649,7 @@ const BarcodeGenerator = () => {
                                         <label className="block mt-4">SN <span className="text-red-600">*</span></label>
                                         <div className="flex">
                                             <input type="text" value={sn} onChange={(e) => setSn(e.target.value)} className="w-full border rounded p-2" />
-                                            <button type="button" className="ml-2 px-4 py-2 bg-blue-500 text-white rounded" onClick={generateSN}>Generate Otomatis</button>
+                                            <button type="button" className="ml-2 px-4 py-2 bg-blue-500 text-white rounded" onClick={generateSN}>{localization[language].generateAuto}</button>
                                         </div>
                                     </>
                                 )}
@@ -399,7 +662,7 @@ const BarcodeGenerator = () => {
                                     onClick={handleSubmit}
                                     disabled={coins <= 0}
                                 >
-                                    {coins > 0 ? "SUBMIT" : "KOIN TIDAK CUKUP"}
+                                    {coins > 0 ? localization[language].submit : localization[language].coinsNotEnough}
                                 </button>
                             </form>
                         ) : (
@@ -412,7 +675,7 @@ const BarcodeGenerator = () => {
                                     onClick={handleSubmit}
                                     disabled={coins <= 0}
                                 >
-                                    {coins > 0 ? "GENERATE BARCODE BARU" : "KOIN TIDAK CUKUP"}
+                                    {coins > 0 ? localization[language].generateNewBarcode : localization[language].coinsNotEnough}
                                 </button>
                             </div>
                         )}
