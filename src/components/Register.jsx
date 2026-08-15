@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+// const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+
 const Register = () => {
     const navigate = useNavigate();
     const [username, setUsername] = useState("");
@@ -37,24 +40,24 @@ const Register = () => {
 
     const handleSendVerification = async () => {
         if (!validateForm()) return;
-        
+
         setIsVerifying(true);
         try {
-            console.log("Sending verification request to:", "https://bcode-gen.store/api/send-verification");
+            console.log("Sending verification request to:", `${API_URL}/send-verification`);
             console.log("With data:", { email, username });
-            
-            const response = await fetch("https://bcode-gen.store/api/send-verification", {
+
+            const response = await fetch(`${API_URL}/send-verification`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ email, username }),
             });
-    
+
             console.log("Response status:", response.status);
             const data = await response.json();
             console.log("Response data:", data);
-            
+
             if (response.ok) {
                 // TESTING ONLY: Show the verification code that would normally be emailed
                 if (data.code) {
@@ -77,26 +80,26 @@ const Register = () => {
             setError({ ...error, verification: "Kode verifikasi tidak boleh kosong" });
             return;
         }
-        
+
         try {
             console.log("Sending registration request with code:", verificationCode);
-            
-            const response = await fetch("https://bcode-gen.store/api/register", {
+
+            const response = await fetch(`${API_URL}/register`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ 
-                    username, 
-                    email, 
+                body: JSON.stringify({
+                    username,
+                    email,
                     password,
-                    verificationCode 
+                    verificationCode
                 }),
             });
-    
+
             const data = await response.json();
             console.log("Registration response:", data);
-            
+
             if (response.ok) {
                 alert("Registrasi berhasil!");
                 navigate("/");
@@ -119,7 +122,7 @@ const Register = () => {
                 <div className="flex flex-col items-center mb-8">
                     <p className="text-green-500 font-bold text-3xl mt-2">Register</p>
                     {step === 2 && <p className="text-gray-600 mt-2 text-center">Kode verifikasi telah dikirim</p>}
-                    
+
                     {/* Testing message to show the code */}
                     {sentCode && step === 2 && (
                         <p className="text-blue-600 mt-2 p-2 border border-blue-300 rounded">
@@ -138,7 +141,7 @@ const Register = () => {
                             className="w-full px-5 py-3 text-lg border rounded-xl mb-2 focus:outline-none focus:ring-2 focus:ring-green-500"
                         />
                         {error.username && <p className="text-red-500 text-sm mb-4 select-none">{error.username}</p>}
-                        
+
                         <input
                             type="email"
                             placeholder="Email"
@@ -147,7 +150,7 @@ const Register = () => {
                             className="w-full px-5 py-3 text-lg border rounded-xl mb-2 focus:outline-none focus:ring-2 focus:ring-green-500"
                         />
                         {error.email && <p className="text-red-500 text-sm mb-4 select-none">{error.email}</p>}
-                        
+
                         <input
                             type="password"
                             placeholder="Password"
@@ -156,13 +159,12 @@ const Register = () => {
                             className="w-full px-5 py-3 text-lg border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
                         />
                         {error.password && <p className="text-red-500 text-sm mt-2 select-none">{error.password}</p>}
-                        
-                        <button 
-    className={`w-full ${isVerifying ? 'bg-gray-400' : 'bg-green-500 hover:bg-green-600'} text-white py-3 text-lg rounded-xl mt-6 transition select-none`}
-    onClick={handleSendVerification}
-    disabled={isVerifying}
->
 
+                        <button
+                            className={`w-full ${isVerifying ? 'bg-gray-400' : 'bg-green-500 hover:bg-green-600'} text-white py-3 text-lg rounded-xl mt-6 transition select-none`}
+                            onClick={handleSendVerification}
+                            disabled={isVerifying}
+                        >
                             {isVerifying ? 'Mengirim...' : 'Kirim Kode Verifikasi'}
                         </button>
                     </>
@@ -188,7 +190,7 @@ const Register = () => {
                             >
                                 Kembali
                             </button>
-                            <button 
+                            <button
                                 className="w-1/2 bg-green-500 text-white py-3 text-lg rounded-xl hover:bg-green-600 transition select-none"
                                 onClick={handleRegister}
                             >
@@ -206,4 +208,4 @@ const Register = () => {
     );
 };
 
-export default Register;
+export default Register;
