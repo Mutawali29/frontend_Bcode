@@ -486,7 +486,7 @@ const MultipleBarcode = () => {
         for (let i = 0; i < parsedData.length; i++) {
             const result = await useCoin();
             if (!result.success) {
-                setError(result.message || "Gagal menggunakan koin!");
+                setError(result.message || "Could not use a credit.");
                 return;
             }
         }
@@ -602,7 +602,7 @@ const MultipleBarcode = () => {
                         <div className="text-base font-semibold">{data.staticTime}</div>
                         <div className="flex items-center space-x-1">
                             <span className="mt-1 text-lg text-gray-500">•••• </span>
-                            <IoIosWifi className="text-xl"/>
+                            <IoIosWifi className="text-sm"/>
                             <IoIosBatteryFull className="text-3xl"/>
                         </div>
                     </div>
@@ -660,8 +660,8 @@ const MultipleBarcode = () => {
     };
 
     return (
-        <div className="p-6">
-            <div className="bg-white ml-[-30px] sm:ml-0 mr-[-50px] sm:mr-0 p-6 rounded shadow-md">
+        <div className="workspace-barcode-subpage space-y-5">
+            <div className="workspace-barcode-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
                 <h2 className="text-xl font-semibold mb-4">Generate Multiple Barcodes</h2>
                 
                 {error && (
@@ -677,7 +677,7 @@ const MultipleBarcode = () => {
                     </div>
                 )}
                 
-                <form onSubmit={handleSubmit} className="text-xl">
+                <form onSubmit={handleSubmit} className="text-sm">
                     <div className="mb-4">
                         <label className="block"> {localization[language].language} <span className="text-red-600">*</span></label>
                         <select 

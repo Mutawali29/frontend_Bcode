@@ -1,1 +1,4 @@
 node_mod*
+# Environment files
+.env*
+!.env.example

@@ -483,7 +483,7 @@ const generateRandomTime = () => {
             for (let i = 0; i < validRecords.length; i++) {
                 const result = await useCoin();
                 if (!result.success) {
-                    setError(`Gagal menggunakan koin pada barcode ke-${i+1}! ${result.message || ""}`);
+                    setError(`Could not use a credit pada barcode ke-${i+1}! ${result.message || ""}`);
                     setIsLoading(false);
                     return;
                 }
@@ -944,7 +944,7 @@ const downloadAllBarcodes = async () => {
                         <div className="text-base font-semibold">{data.staticTime}</div>
                         <div className="flex items-center space-x-1">
                             <span className="mt-1 text-lg text-gray-500">•••• </span>
-                            <IoIosWifi className="text-xl"/>
+                            <IoIosWifi className="text-sm"/>
                             <IoIosBatteryFull className="text-3xl"/>
                         </div>
                     </div>
@@ -1037,9 +1037,9 @@ const downloadAllBarcodes = async () => {
     };
 
     return (
-        <div className="ml-[-50px] sm:ml-0 mr-[-210px] sm:mr-0 p-6">
+        <div className="workspace-barcode-subpage space-y-5">
             
-            <div className="bg-white p-6 rounded shadow-md">
+            <div className="workspace-barcode-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
                 <h2 className="text-xl font-semibold">Generate Barcode (Excel)</h2>
                 
                 {/* Display error message if any */}
@@ -1059,7 +1059,7 @@ const downloadAllBarcodes = async () => {
                 >
                      {isLoading ? "Processing..." : localization[language].downloadexcel}
                 </button>
-                <form onSubmit={handleSubmit} className="mt-4 text-xl">
+                <form onSubmit={handleSubmit} className="mt-4 max-w-3xl space-y-1 text-sm">
                     <label className="block">{localization[language].language} <span className="text-red-600">*</span></label>
                     <select 
                         value={language} 
@@ -1095,8 +1095,6 @@ const downloadAllBarcodes = async () => {
                         className="w-full border rounded p-2"
                     />
                     <button 
-                        type="submit" 
-                        disabled={isLoading || coins <= 0}
                         type="submit" 
                         disabled={isLoading || coins <= 0}
                         className="px-4 py-2 bg-blue-600 text-white rounded mt-4"

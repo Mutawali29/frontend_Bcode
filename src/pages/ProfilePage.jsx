@@ -88,9 +88,9 @@ const ProfilePage = () => {
       const result = await updateUserProfile(formDataToSend);
   
       if (result.success) {
-        setSuccessMessage(result.message || "Profil berhasil diperbarui!");
+        setSuccessMessage(result.message || "Profile updated.");
       } else {
-        setError(result.error || "Gagal memperbarui profil!");
+        setError(result.error || "Could not update your profile.");
       }
     } catch (err) {
       setError("Terjadi kesalahan saat memperbarui profil.");
@@ -101,9 +101,9 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 pt-24 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center mb-6">
+    <div className="workspace-profile-page mx-auto max-w-5xl space-y-6">
+      <div className="w-full">
+        <div className="workspace-page-heading workspace-profile-heading flex items-center mb-6">
           <button
             onClick={() => navigate(-1)}
             className="flex items-center text-gray-600 hover:text-gray-800"
@@ -114,16 +114,16 @@ const ProfilePage = () => {
           <h1 className="text-2xl font-bold ml-4">Edit Profile</h1>
         </div>
 
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <div className="workspace-profile-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex">
             <div className="w-full">
-              <ul className="flex border-b">
+              <ul className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50/80 px-4 pt-3">
                 <li className="mr-1">
                   <a
-                    className={`inline-block border-l border-t border-r rounded-t py-2 px-4 font-semibold ${
+                    className={`inline-flex items-center rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                       activeTab === "userDetails" 
-                        ? "bg-white text-blue-700"
-                        : "bg-gray-200 text-gray-500 hover:text-gray-800"
+                        ? "bg-white text-blue-700 shadow-sm ring-1 ring-slate-200"
+                        : "text-slate-500 hover:bg-white hover:text-slate-800"
                     }`}
                     href="#userDetails"
                     onClick={(e) => {
@@ -136,10 +136,10 @@ const ProfilePage = () => {
                 </li>
                 <li className="mr-1">
                   <a
-                    className={`inline-block border-l border-t border-r rounded-t py-2 px-4 font-semibold ${
+                    className={`inline-flex items-center rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                       activeTab === "security" 
-                        ? "bg-white text-blue-700"
-                        : "bg-gray-200 text-gray-500 hover:text-gray-800"
+                        ? "bg-white text-blue-700 shadow-sm ring-1 ring-slate-200"
+                        : "text-slate-500 hover:bg-white hover:text-slate-800"
                     }`}
                     href="#security"
                     onClick={(e) => {
@@ -153,7 +153,7 @@ const ProfilePage = () => {
               </ul>
 
               {activeTab === "userDetails" && (
-                <form onSubmit={handleUserDetailsSubmit} className="p-6">
+                <form onSubmit={handleUserDetailsSubmit} className="p-5 sm:p-7">
                   <h2 className="text-xl font-semibold mb-6">Basic Info</h2>
                   
                   {/* Show error message if there is one */}
@@ -172,7 +172,7 @@ const ProfilePage = () => {
                   
                   <div className="flex flex-wrap -mx-3 mb-8">
                     <div className="w-full md:w-1/4 px-3 mb-6 md:mb-0 flex flex-col items-center">
-                      <div className="w-32 h-32 rounded-full bg-blue-500 overflow-hidden mb-4">
+                      <div className="mb-4 h-28 w-28 overflow-hidden rounded-full bg-blue-100 ring-4 ring-slate-100">
                         {previewImage ? (
                           <img
                             src={previewImage}
@@ -186,7 +186,7 @@ const ProfilePage = () => {
                         )}
                       </div>
                       <div className="w-full">
-                        <label className="block w-full px-4 py-2 bg-blue-500 text-white text-center rounded cursor-pointer hover:bg-blue-600">
+                        <label className="block w-full cursor-pointer rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-700">
                           Choose File
                           <input
                             type="file"

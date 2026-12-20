@@ -337,7 +337,7 @@ const BarcodeGenerator = () => {
         
         // Check if user has enough coins
         if (coins <= 0) {
-            setError("Koin tidak cukup! Silakan isi koin terlebih dahulu.");
+            setError("Not enough credits. Top up your credits and try again.");
             return;
         }
         
@@ -348,14 +348,14 @@ const BarcodeGenerator = () => {
     
         // Check if either EID or SN is selected
         if (!selectedIdentifier) {
-            alert("Silakan pilih salah satu antara EID atau SN!");
+            alert("Choose either EID or SN.");
             return;
         }
         
         // Use a coin
         const result = await useCoin();
         if (!result.success) {
-            setError(result.message || "Gagal menggunakan koin!");
+            setError(result.message || "Could not use a credit.");
             return;
         }
         
@@ -549,10 +549,13 @@ const BarcodeGenerator = () => {
     };
 
     return (
-        <div className="p-6">
-            <h1 className="text-xl mt-[-30px] sm:mt-0 ml-[-290px] sm:ml-0 font-bold">COIN : {coins}</h1>
-            <div className="bg-white mb-64 ml-[-300px] sm:ml-0 mr-[-50px] sm:mr-0 p-6 rounded shadow-md">
-                <h2 className="text-xl font-semibold">Generate Barcode</h2>
+        <div className="workspace-barcode-page mx-auto max-w-6xl space-y-5">
+            <div className="workspace-page-heading flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div><p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">Device tools / Label production</p><h1>Barcode Generator</h1><p className="mt-2 text-sm text-slate-500">Create and export device labels using the identifier formats supported by your workspace.</p></div>
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">COIN <span className="text-sm tabular-nums">{coins}</span></div>
+            </div>
+            <div className="workspace-barcode-card rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+                <h2 className="text-lg font-semibold">Generate barcode</h2>
                 
                 {/* Display error message if any */}
                 {error && (
@@ -563,7 +566,7 @@ const BarcodeGenerator = () => {
                 
                 <div className="flex space-x-2 my-4 text-xl">
                     <button 
-                        className={`px-4 py-2 rounded ${view === "single" ? "bg-green-500 text-white" : "bg-gray-300 text-black"}`} 
+                        className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === "single" ? "bg-blue-600 text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`} 
                         onClick={() => {
                             setView("single");
                             setGeneratedBarcode(false);
@@ -572,7 +575,7 @@ const BarcodeGenerator = () => {
                         Single
                     </button>
                     <button 
-                        className={`px-4 py-2 rounded ${view === "multiple" ? "bg-green-500 text-white" : "bg-gray-300 text-black"}`} 
+                        className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === "multiple" ? "bg-blue-600 text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`} 
                         onClick={() => {
                             setView("multiple");
                             setGeneratedBarcode(false);
@@ -581,7 +584,7 @@ const BarcodeGenerator = () => {
                         Multiple
                     </button>
                     <button 
-                        className={`px-4 py-2 rounded ${view === "excel" ? "bg-green-500 text-white" : "bg-gray-300 text-black"}`} 
+                        className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === "excel" ? "bg-blue-600 text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`} 
                         onClick={() => {
                             setView("excel");
                             setGeneratedBarcode(false);
@@ -594,7 +597,7 @@ const BarcodeGenerator = () => {
                 {view === "single" ? (
                     <>
                         {!generatedBarcode ? (
-                            <form className="text-xl">
+                            <form className="max-w-3xl space-y-1 text-sm">
                                 <label className="block">{localization[language].language} <span className="text-red-600">*</span></label>
                                 <select value={language} onChange={(e) => setLanguage(e.target.value)} className="w-full border rounded p-2">
                                     {languages.map((lang) => (
