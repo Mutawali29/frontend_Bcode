@@ -4,6 +4,7 @@ import { AlertCircle, ArrowLeft, Eye, EyeOff, Info } from "lucide-react";
 import AuthShell from "./AuthShell";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Lightweight strength check: a handful of regex tests, recalculated only when the password changes.
 const getPasswordStrength = (pwd) => {
@@ -45,7 +46,9 @@ const Register = () => {
   const validateForm = () => {
     const next = { username: "", email: "", password: "", verification: "", form: "" };
     if (!username.trim()) next.username = "Choose a username.";
+    else if (username.includes("@")) next.username = "Username cannot contain @. Use your email in the field below.";
     if (!email.trim()) next.email = "Enter your email address.";
+    else if (!EMAIL_RE.test(email.trim())) next.email = "Enter a valid email address.";
     if (!password.trim()) next.password = "Create a password.";
     setError(next);
     return !next.username && !next.email && !next.password;
@@ -60,7 +63,7 @@ const Register = () => {
       const response = await fetch(`${API_URL}/send-verification`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, username }),
+        body: JSON.stringify({ email: email.trim().toLowerCase(), username: username.trim() }),
       });
       const data = await response.json();
       if (response.ok) {
@@ -90,7 +93,12 @@ const Register = () => {
       const response = await fetch(`${API_URL}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email, password, verificationCode }),
+        body: JSON.stringify({
+          username: username.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+          verificationCode: verificationCode.trim(),
+        }),
       });
       const data = await response.json();
       if (response.ok) {
@@ -134,7 +142,7 @@ const Register = () => {
 
           <div className="field">
             <label htmlFor="reg-email">Email</label>
-            <input id="reg-email" type="email" autoComplete="email" placeholder="you@company.com"
+            <input id="reg-email" type="email" autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="you@company.com"
               value={email} onChange={(e) => { setEmail(e.target.value); clear("email"); }}
               className={error.email ? "is-invalid" : ""} aria-invalid={Boolean(error.email)} aria-describedby={error.email ? "reg-email-error" : undefined} />
             {fieldError("reg-email-error", error.email)}
